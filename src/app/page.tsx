@@ -26,7 +26,7 @@ export default function HomePage() {
             boxShadow: "0 10px 30px -5px rgba(99,102,241,0.4)",
           }}
         >
-          🗿
+          <img src="./favicon.ico" alt="moai" style={{ width: "32px", height: "32px" }} />
         </div>
         <h1
           style={{
