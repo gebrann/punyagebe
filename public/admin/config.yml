@@ -1,0 +1,22 @@
+backend:
+  name: github
+  repo: gebrann/punyagebe # Repository GitHub kamu
+  branch: main
+
+# Pengaturan folder tempat simpan upload gambar & video
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "blog"
+    label: "Artikel Blog"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Judul", name: "title", widget: "string" }
+      - { label: "Tanggal", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Deskripsi Singkat (Excerpt)", name: "excerpt", widget: "text" }
+      - { label: "Kategori", name: "category", widget: "select", options: ["teknologi", "personal", "audio"] }
+      - { label: "Tags", name: "tags", widget: "list", default: [] }
+      - { label: "Konten Artikel", name: "body", widget: "markdown" }
