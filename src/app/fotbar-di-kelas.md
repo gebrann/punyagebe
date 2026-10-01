@@ -14,7 +14,7 @@ Salah satunya pas tanggal 26 Agustus kemarin.
 
 ## Momen Kelas dan Seragam Biru Putih
 
-Pas lagi rehat santai di dalam kelas, sempet-sempetnya fotbar bareng Beby. Pake seragam biru putih khas sekolah, dengan latar belakang pojok kelas yang udah dihiasi pohon literasi buatan bareng-bareng.
+Pas jam pulang di dalam kelas, sempet-sempetnya fotbar bareng Beby. Pake seragam sekolah, background nya pojok kelas.
 
 Ruang kelas yang tadinya cuma tempat duduk dengerin materi atau ngerjain proyekan, pas momen-momen kayak gini terasa lebih hangat. Banyak cerita acak yang diobrolin—mulai dari tugas kelompok yang gak beres-beres, bercandaan absurd sama kawan-kawan, sampai rencana-rencana santai di luar sekolah.
 
