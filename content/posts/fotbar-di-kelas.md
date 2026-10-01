@@ -1,5 +1,5 @@
 ---
-title: "Foto Bareng di Antara Tugas dan Pohon Literasi Kelas"
+title: "Foto Bareng di Kelas"
 date: "2026-08-26"
 excerpt: "Catatan kecil momen santai pas 26 Agustus: foto bareng Beby di dalam kelas, seragam biru putih, dan ruang kelas yang makin rame."
 category: "personal"
