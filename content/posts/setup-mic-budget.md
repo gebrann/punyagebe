@@ -57,4 +57,3 @@ Budget audio itu bukan soal punya gear paling mahal — tapi soal tau cara kerja
 
 ---
 
-*Next post: Review plugin VST gratis yang ku pakai untuk mixing. Stay tuned!*
