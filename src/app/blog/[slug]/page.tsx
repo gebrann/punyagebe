@@ -28,6 +28,9 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  // Cast safe untuk property tambahan seperti image
+  const postData = post as Record<string, any>;
+
   const meta = categoryMeta[post.category];
   const colorMap: Record<string, string> = {
     indigo: "#818cf8",
@@ -42,7 +45,7 @@ export default async function BlogPostPage({ params }: Props) {
     day: "numeric",
   });
 
-  // Convert markdown to HTML (dengan parser gambar yang udah bener)
+  // Convert markdown to HTML (dengan parser gambar yang bener)
   const htmlContent = markdownToHtml(post.content);
 
   return (
@@ -130,8 +133,8 @@ export default async function BlogPostPage({ params }: Props) {
           )}
         </div>
 
-        {/* Featured Image (Kalo di frontmatter ada image) */}
-        {post.image && (
+        {/* Featured Image (Aman dari Error TypeScript) */}
+        {postData.image && (
           <div
             style={{
               marginTop: "1.5rem",
@@ -141,7 +144,7 @@ export default async function BlogPostPage({ params }: Props) {
             }}
           >
             <img
-              src={post.image}
+              src={postData.image}
               alt={post.title}
               style={{
                 width: "100%",
@@ -188,7 +191,7 @@ export default async function BlogPostPage({ params }: Props) {
   );
 }
 
-// Simple Markdown → HTML converter (fixed image ordering)
+// Simple Markdown → HTML converter (fixed image regex)
 function markdownToHtml(md: string): string {
   let html = md
     // Headers
@@ -201,7 +204,7 @@ function markdownToHtml(md: string): string {
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     // Inline code
     .replace(/`(.+?)`/g, "<code>$1</code>")
-    // Images (HARUS SEBELUM LINKS BIAR DAHULUKAN PREFIX '!')
+    // Images (Di-parse SEBELUM Link)
     .replace(
       /!\[(.+?)\]\((.+?)\)/g,
       '<img src="$2" alt="$1" style="width: 100%; height: auto; border-radius: 8px; margin: 1.5rem 0; border: 1px solid #1e293b;" />'
