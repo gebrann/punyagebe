@@ -42,7 +42,7 @@ export default async function BlogPostPage({ params }: Props) {
     day: "numeric",
   });
 
-  // Convert markdown to HTML (simple, no external deps)
+  // Convert markdown to HTML (dengan parser gambar yang udah bener)
   const htmlContent = markdownToHtml(post.content);
 
   return (
@@ -103,6 +103,7 @@ export default async function BlogPostPage({ params }: Props) {
             fontSize: "0.875rem",
             color: "#64748b",
             flexWrap: "wrap",
+            marginBottom: "1.5rem",
           }}
         >
           <span>📅 {dateFormatted}</span>
@@ -128,6 +129,30 @@ export default async function BlogPostPage({ params }: Props) {
             </>
           )}
         </div>
+
+        {/* Featured Image (Kalo di frontmatter ada image) */}
+        {post.image && (
+          <div
+            style={{
+              marginTop: "1.5rem",
+              borderRadius: "12px",
+              overflow: "hidden",
+              border: "1px solid #1e293b",
+            }}
+          >
+            <img
+              src={post.image}
+              alt={post.title}
+              style={{
+                width: "100%",
+                height: "auto",
+                display: "block",
+                maxHeight: "450px",
+                objectFit: "cover",
+              }}
+            />
+          </div>
+        )}
       </header>
 
       {/* Divider */}
@@ -163,7 +188,7 @@ export default async function BlogPostPage({ params }: Props) {
   );
 }
 
-// Simple Markdown → HTML converter (no external deps needed)
+// Simple Markdown → HTML converter (fixed image ordering)
 function markdownToHtml(md: string): string {
   let html = md
     // Headers
@@ -176,29 +201,43 @@ function markdownToHtml(md: string): string {
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     // Inline code
     .replace(/`(.+?)`/g, "<code>$1</code>")
+    // Images (HARUS SEBELUM LINKS BIAR DAHULUKAN PREFIX '!')
+    .replace(
+      /!\[(.+?)\]\((.+?)\)/g,
+      '<img src="$2" alt="$1" style="width: 100%; height: auto; border-radius: 8px; margin: 1.5rem 0; border: 1px solid #1e293b;" />'
+    )
     // Links
-    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
-    // Images
-    .replace(/!\[(.+?)\]\((.+?)\)/g, '<img src="$2" alt="$1" />')
+    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" style="color: #818cf8; text-decoration: underline;">$1</a>')
     // Blockquotes
-    .replace(/^> (.+)$/gm, "<blockquote>$1</blockquote>")
+    .replace(
+      /^> (.+)$/gm,
+      '<blockquote style="border-left: 4px solid #818cf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0;">$1</blockquote>'
+    )
     // Unordered lists
     .replace(/^\- (.+)$/gm, "<li>$1</li>")
     // Ordered lists
     .replace(/^\d+\. (.+)$/gm, "<li>$1</li>")
     // HR
-    .replace(/^---$/gm, "<hr />")
-    // Paragraphs (lines not starting with HTML tags)
+    .replace(/^---$/gm, "<hr style='border-color: #1e293b; margin: 2rem 0;' />")
+    // Paragraphs
     .split("\n\n")
     .map((block) => {
       const trimmed = block.trim();
       if (!trimmed) return "";
-      if (trimmed.startsWith("<")) return trimmed;
-      // Wrap <li> items in <ul>
-      if (trimmed.includes("<li>")) {
-        return `<ul>${trimmed}</ul>`;
+      if (
+        trimmed.startsWith("<") &&
+        !trimmed.startsWith("<em>") &&
+        !trimmed.startsWith("<strong>")
+      ) {
+        return trimmed;
       }
-      return `<p>${trimmed.replace(/\n/g, "<br />")}</p>`;
+      if (trimmed.includes("<li>")) {
+        return `<ul style="padding-left: 1.5rem; margin: 1rem 0;">${trimmed}</ul>`;
+      }
+      return `<p style="line-height: 1.7; color: #cbd5e1; margin-bottom: 1.25rem;">${trimmed.replace(
+        /\n/g,
+        "<br />"
+      )}</p>`;
     })
     .join("\n");
 
