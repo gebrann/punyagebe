@@ -34,6 +34,6 @@ Justru hal-hal simpel itu yang nantinya paling dikangenin.
 
 Tulisan ini cuma dokumentasi kecil biar momen tanggal 26 Agustus itu gak cuma tersimpan di galeri HP, tapi juga tersimpan rapi di blog pribadi ini.
 
-***
+---
 
-_Disimpan buat ingatan di masa depan._
+*Disimpan buat ingatan di masa depan.*
