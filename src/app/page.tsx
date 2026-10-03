@@ -58,8 +58,8 @@ export default function HomePage() {
             lineHeight: 1.7,
           }}
         >
-          Junior Dev &amp; Audio Enthusiast. Di sini saya nulis soal teknologi,
-          kehidupan sehari-hari, dan dunia audio. Santai aja 🎙️💻
+          Junior Dev &amp; Audio Enthusiast. Di sini gwehj nulis soal teknologi,
+          kehidupan sehari-hari, dan dunia audio. Santai aaa 🎙️💻
         </p>
 
         {/* Category pills */}
