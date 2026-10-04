@@ -4,16 +4,16 @@ backend:
   branch: main
 
 media_folder: "public/uploads"
-public_folder: "https://cdn.punyagebe.my.id"
+public_folder: "/uploads"
 
 media_library:
-  name: s3
+  name: cloudflare_r2
   config:
-    publicKey: "env.R2_ACCESS_KEY_ID"
-    secretKey: "env.R2_SECRET_ACCESS_KEY"
+    access_key_id: "env.R2_ACCESS_KEY_ID"
+    secret_access_key: "env.R2_SECRET_ACCESS_KEY"
     bucket: "env.R2_BUCKET"
-    region: "auto"
     endpoint: "env.R2_ENDPOINT"
+    public_url: "https://cdn.punyagebe.my.id"
 
 collections:
   - name: "blog"
