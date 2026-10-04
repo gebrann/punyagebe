@@ -1,11 +1,19 @@
 backend:
   name: github
-  repo: gebrann/punyagebe # Repository GitHub kamu
+  repo: gebrann/punyagebe
   branch: main
 
-# Pengaturan folder tempat simpan upload gambar & video
 media_folder: "public/uploads"
-public_folder: "/uploads"
+public_folder: "https://cdn.punyagebe.my.id"
+
+media_library:
+  name: s3
+  config:
+    publicKey: "env.R2_ACCESS_KEY_ID"
+    secretKey: "env.R2_SECRET_ACCESS_KEY"
+    bucket: "env.R2_BUCKET"
+    region: "auto"
+    endpoint: "env.R2_ENDPOINT"
 
 collections:
   - name: "blog"
