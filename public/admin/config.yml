@@ -6,12 +6,11 @@ backend:
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
-# Pakai media_libraries (ada akhiran 's')
 media_libraries:
   cloudflare_r2:
     access_key_id: "env.R2_ACCESS_KEY_ID"
+    account_id: "env.R2_ACCOUNT_ID"
     bucket: "env.R2_BUCKET"
-    endpoint: "env.R2_ENDPOINT"
     public_url: "https://cdn.punyagebe.my.id"
 
 collections:
