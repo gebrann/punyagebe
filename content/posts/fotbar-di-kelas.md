@@ -14,7 +14,7 @@ Gak kerasa hari-hari di sekolah berlalu gitu aja di tengah riuhnya tugas, koding
 
 Salah satunya pas tanggal 26 Agustus kemarin.
 
-![Fotbar Kelas 26 Agustus](https://punyagebe.my.id/uploads/20260826_162332_lmc_8.4.MP.jpg)
+![Fotbar Kelas 26 Agustus](https://cdn.punyagebe.my.id/20260826_162332_lmc_8.4.MP.jpg)
 
 ## Momen Kelas dan Seragam Batik
 
@@ -34,6 +34,6 @@ Justru hal-hal simpel itu yang nantinya paling dikangenin.
 
 Tulisan ini cuma dokumentasi kecil biar momen tanggal 26 Agustus itu gak cuma tersimpan di galeri HP, tapi juga tersimpan rapi di blog pribadi ini.
 
----
+***
 
-*Disimpan buat ingatan di masa depan.*
+_Disimpan buat ingatan di masa depan._
