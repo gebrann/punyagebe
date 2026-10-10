@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | PunyaGebe",
   },
   description:
-    "Blog pribadi Gebe. Nulis soal teknologi, kehidupan sehari-hari, dan dunia audio.",
+    "Blog pribadi Gebe. Nulis soal teknologi ama kehidupan sehari-hari.",
   keywords: ["blog", "teknologi", "programming", "audio", "personal"],
   authors: [{ name: "Gebe" }],
   creator: "Gebe",
