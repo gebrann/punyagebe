@@ -44,7 +44,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#64748b", textDecoration: "none", fontWeight: "500" }}
-          </a>
+          >
             Kenceng Solusindo
           </a>
         </div>
