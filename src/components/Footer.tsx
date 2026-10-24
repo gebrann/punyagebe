@@ -22,7 +22,7 @@ export default function Footer() {
           </Link>{" "}
           · Dibuat dengan ☕ &amp; Next.js
         </p>
-        <div style={{ marginTop: "0.5rem", display: "flex", gap: "16px", justifyContent: "center" }}>
+        <div style={{ marginTop: "0.5rem", display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
           <a
             href="https://github.com/gebrann"
             target="_blank"
@@ -38,6 +38,14 @@ export default function Footer() {
             style={{ color: "#64748b", textDecoration: "none" }}
           >
             WIW Digital
+          </a>
+          <a
+            href="https://member.kencengsolusindo.co.id/aff.php?aff=406"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "#64748b", textDecoration: "none", fontWeight: "500" }}
+          </a>
+            Kenceng Solusindo
           </a>
         </div>
       </div>
