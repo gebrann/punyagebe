@@ -16,8 +16,6 @@ Di antara deretan karya legendaris dunia musik, <i>"Bohemian Rhapsody"</i> milik
 
 Lantas, apa cerita dan daya tarik di balik lagu epik ini?
 
-<img src="[https://queen-fan.pages.dev/assets/album/queen-ii.jpg](https://queen-fan.pages.dev/assets/album/queen-ii.jpg)"; width="200%"; height="200%"></img>
-
 ### 1. Struktur Musik yang Unik dan Eksperimental
 
 Lagu ini terbagi menjadi lima bagian utama:
