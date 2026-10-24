@@ -39,13 +39,6 @@ export default function Footer() {
           >
             WIW Digital
           </a>
-          <a
-            href="https://member.kencengsolusindo.co.id/aff.php?aff=406"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: "#64748b", textDecoration: "none", fontWeight: "500" }}
-          >
-            Kenceng Solusindo
           </a>
         </div>
       </div>
