@@ -109,7 +109,7 @@ export default function HomePage() {
           }}
         >
           <Image 
-            src="https://cdn.punyagebe.my.id" 
+            src="https://cdn.punyagebe.my.id/banner-affiliate.png" 
             alt="Rekomendasi Cloud Hosting & VPS Premium Murah - Kenceng Solusindo" 
             width={1024} 
             height={576} 
