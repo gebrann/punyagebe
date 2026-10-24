@@ -16,9 +16,12 @@ Di antara deretan karya legendaris dunia musik, <i>"Bohemian Rhapsody"</i> milik
 
 Lantas, apa cerita dan daya tarik di balik lagu epik ini?
 
+<img src="[https://queen-fan.pages.dev/assets/album/queen-ii.jpg](https://queen-fan.pages.dev/assets/album/queen-ii.jpg)"; width="200%"; height="200%"></img>
+
 ### 1. Struktur Musik yang Unik dan Eksperimental
 
 Lagu ini terbagi menjadi lima bagian utama:
+
 1. <b>Intro Acapella:</b> Pembuka harmonis penuh perenungan tentang realita dan fantasi.
 2. <b>Ballad:</b> Bagian emosional beriringan dentingan piano Freddie Mercury yang menceritakan pengakuan serta rasa penyesalan.
 3. <b>Seksi Opera:</b> Puncak eksperimen musik dengan <i>multi-tracking</i> vokal yang rumit, menyebutkan tokoh-tokoh mitologis dan sejarah seperti Scaramouche, Galileo, dan Figaro.
