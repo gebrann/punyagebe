@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image"; // Diimpor untuk optimasi pemuatan banner
 import { getAllPosts } from "@/lib/posts";
 import { categoryMeta } from "@/lib/types";
 import PostCard from "@/components/PostCard";
@@ -91,6 +92,32 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* 🚀 GLOBAL HEADER BANNER AFILIASI (KENCENG SOLUSINDO) */}
+      <section style={{ marginBottom: "3rem" }}>
+        <a 
+          href="https://member.kencengsolusindo.co.id/aff.php?aff=406" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          style={{ 
+            display: "block", 
+            overflow: "hidden", 
+            borderRadius: "12px", 
+            border: "1px solid #1e293b",
+            cursor: "pointer"
+          }}
+        >
+          <Image 
+            src="https://cdn.punyagebe.my.id" 
+            alt="Rekomendasi Cloud Hosting & VPS Premium Murah - Kenceng Solusindo" 
+            width={1024} 
+            height={576} 
+            layout="responsive"
+            priority // Memaksa gambar dimuat instan di halaman utama
+            style={{ borderRadius: "12px", objectFit: "cover", display: "block" }}
+          />
+        </a>
       </section>
 
       {/* Featured post */}
