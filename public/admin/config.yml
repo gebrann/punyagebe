@@ -8,8 +8,8 @@ public_folder: "/uploads"
 
 media_libraries:
   cloudflare_r2:
-    access_key_id: "1a2317c36ac35ac71ae50dddb8f2eb04"
-    account_id: env.R2_SECRET_KEY
+    access_key_id: env.R2_SECRET_KEY
+    account_id: "97d35dea07fd6f64ef547628bf4ec936"
     bucket: "setorej"
     public_url: "https://cdn.punyagebe.my.id"
 
