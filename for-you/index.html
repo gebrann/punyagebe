@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Beby ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        // Palette: 🩷 pink · 🩶 grey · 🤍 white · 🖤 black · 🩵 light blue
+                        obsidian: '#0a0a0b',
+                        skyAccent: '#7dd3fc',
+                        pinkAccent: '#f472b6',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: 0.85, transform: 'scale(1.04)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Theme: black base, grey glass, white text, pink + light blue accents */
+        body {
+            background-color: #0a0a0b;
+            color: #fafafa;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-pill {
+            background: rgba(125, 211, 252, 0.12);
+            border: 1px solid rgba(125, 211, 252, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Ambient Background Orbs: light blue + pink */
+        .bg-orb-1 {
+            background: radial-gradient(circle, rgba(125, 211, 252, 0.14) 0%, rgba(10, 10, 11, 0) 70%);
+        }
+        .bg-orb-2 {
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.16) 0%, rgba(10, 10, 11, 0) 70%);
+        }
+
+        /* Envelope Wrapper */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        /* Typewriter Cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Voucher Stamp Animation */
+        @keyframes stampIn {
+            0% {
+                opacity: 0;
+                transform: scale(2.4) rotate(-18deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(0.95) rotate(-12deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(-12deg);
+            }
+        }
+        .stamp-active {
+            animation: stampIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 114, 182, 0.45);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-pink-400/30 selection:text-pink-100">
+
+    <!-- Particle & Sparkle Canvas -->
+    <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="bg-orb-1 w-[420px] h-[420px] rounded-full absolute -top-24 -left-24"></div>
+        <div class="bg-orb-2 w-[480px] h-[480px] rounded-full absolute top-1/2 -right-32"></div>
+        <div class="bg-orb-1 w-[360px] h-[360px] rounded-full absolute -bottom-24 left-1/4 opacity-70"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div class="glass-card px-4 py-2.5 rounded-full border border-pink-300/40 flex items-center gap-2 shadow-lg shadow-pink-500/10">
+            <span class="w-2 h-2 rounded-full bg-pink-300 animate-ping"></span>
+            <span id="toast-message" class="text-xs sm:text-sm font-medium text-zinc-100">Kode kupon berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. WELCOME GATE
+    ====================================================================== -->
+    <section id="welcome-gate" class="fixed inset-0 z-40 bg-[#0a0a0b]/95 backdrop-blur-xl flex flex-col items-center justify-center px-6 text-center transition-all duration-700">
+        <!-- Subtle Grid Pattern -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center">
+            <div class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-mono text-sky-200 mb-8 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                <span>NOTE FOR: <strong id="gate-target-name" class="text-white uppercase">BEBY</strong></span>
+            </div>
+
+            <!-- Floating Glowing Sparkle Button -->
+            <button id="unlock-btn" class="group relative w-32 h-32 rounded-full flex items-center justify-center mb-8 focus:outline-none cursor-pointer animate-float" aria-label="Buka Pesan Singkat">
+                <!-- Outer Glow Rings -->
+                <span class="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-300 via-zinc-300 to-pink-400 opacity-30 blur-xl group-hover:opacity-60 transition-opacity duration-500"></span>
+                <span class="absolute inset-1 rounded-full border border-sky-300/30 group-hover:scale-110 transition-transform duration-500"></span>
+                
+                <!-- Inner Circle -->
+                <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-sky-300 via-zinc-300 to-pink-400 flex items-center justify-center shadow-2xl shadow-pink-500/30 group-active:scale-95 transition-transform">
+                    <!-- Sparkle Inline SVG -->
+                    <svg class="w-10 h-10 text-zinc-900 drop-shadow-md group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                    </svg>
+                </div>
+            </button>
+
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                Ada Catatan Kecil Buat Kamu
+            </h1>
+            <p class="text-zinc-400 text-sm mb-8 max-w-xs leading-relaxed">
+                Ketuk tombol di atas buat buka halaman santai dari <span id="gate-sender-name" class="text-pink-300 font-medium">Gibran</span>.
+            </p>
+
+            <button id="unlock-pill-btn" class="px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-sky-200 transition-all flex items-center gap-2 active:scale-95">
+                <span>Buka Pesan Singkat</span>
+                <svg class="w-4 h-4 text-pink-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN CONTENT WRAPPER
+    ====================================================================== -->
+    <main id="main-app" class="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-6 pb-24 opacity-0 transition-opacity duration-1000">
+        
+        <!-- Top Floating Navbar (Music Toggle & Status) -->
+        <header class="flex items-center justify-between glass-card px-4 py-3 rounded-2xl mb-8 sticky top-4 z-30">
+            <div class="flex items-center gap-2.5">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-300 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-300"></span>
+                </span>
+                <span class="font-mono text-xs text-zinc-300 tracking-wide">
+                    <span id="nav-sender">GIBRAN</span> <span class="text-pink-300">✦</span> <span id="nav-target">BEBY</span>
+                </span>
+            </div>
+
+            <!-- Music Toggle -->
+            <button id="audio-toggle-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-sky-300/20 border border-white/10 text-xs font-medium text-zinc-200 transition-all active:scale-95" title="Putar / Matikan Musik">
+                <div id="audio-bars" class="flex items-end gap-0.5 h-3">
+                    <span class="w-0.5 bg-sky-300 h-1.5 rounded-full transition-all"></span>
+                    <span class="w-0.5 bg-pink-300 h-3 rounded-full transition-all"></span>
+                    <span class="w-0.5 bg-zinc-300 h-2 rounded-full transition-all"></span>
+                </div>
+                <span id="audio-label">Musik: Off</span>
+            </button>
+        </header>
+
+        <!-- =====================================================================
+             2. HERO SECTION WITH TYPEWRITER EFFECT
+        ====================================================================== -->
+        <section class="text-center py-6 mb-10">
+            <div class="inline-flex items-center gap-2 glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-sky-100 mb-5">
+                <span>✨ Slow & Easy Mode</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+                Hai, <span id="hero-target-name" class="bg-gradient-to-r from-sky-300 via-white to-pink-300 bg-clip-text text-transparent">Beby</span>!
+            </h1>
+
+            <!-- Typewriter Container -->
+            <div class="min-h-[36px] flex items-center justify-center mb-4 px-2">
+                <p class="font-mono text-xs sm:text-sm text-sky-200/90">
+                    <span id="typewriter-text"></span><span class="cursor-blink text-pink-300 font-bold">|</span>
+                </p>
+            </div>
+
+            <p class="text-zinc-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                Halaman kecil ini cuma catatan santai buat kamu. Nggak usah buru-buru apa-apa, baca pelan-pelan aja ya.
+            </p>
+        </section>
+
+        <!-- =====================================================================
+             3. INTERACTIVE DIGITAL ENVELOPE
+        ====================================================================== -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-300">01.</span> Amplop Digital
+                </h2>
+                <span id="envelope-hint" class="text-xs font-mono text-pink-300/80 animate-pulse">Klik amplop untuk buka</span>
+            </div>
+
+            <div id="envelope-card" class="envelope-wrapper glass-card rounded-3xl p-5 sm:p-7 cursor-pointer relative overflow-hidden transition-all duration-300 hover:border-pink-300/30">
+                <div class="relative bg-gradient-to-b from-zinc-800/90 to-zinc-900/95 rounded-2xl border border-white/10 p-5 sm:p-6 shadow-inner">
+                    
+                    <!-- Envelope Header / Seal -->
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-pink-400/15 border border-pink-300/30 flex items-center justify-center text-pink-300">
+                                <svg id="envelope-icon" class="w-5 h-5 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-mono text-zinc-400">DARI: <span id="letter-from" class="text-zinc-200">Gibran</span></p>
+                                <p class="text-xs font-mono text-sky-300">UNTUK: <span id="letter-to">Beby</span></p>
+                            </div>
+                        </div>
+
+                        <button id="toggle-letter-btn" class="px-3 py-1.5 rounded-xl bg-pink-400/15 text-pink-200 text-xs font-semibold border border-pink-300/30 hover:bg-pink-300 hover:text-zinc-950 transition-colors">
+                            Buka Surat
+                        </button>
+                    </div>
+
+                    <!-- Collapsed Preview State -->
+                    <div id="letter-closed-preview" class="py-6 text-center">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sky-300/15 text-sky-200 mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm text-zinc-300 font-medium">Amplop masih tertutup</p>
+                        <p class="text-xs text-zinc-500 mt-1">Ketuk di mana aja pada kartu ini buat baca isinya</p>
+                    </div>
+
+                    <!-- Expanded Letter Content -->
+                    <div id="letter-open-content" class="hidden space-y-4 text-sm sm:text-[15px] text-zinc-200 leading-relaxed pt-2">
+                        <div id="letter-body-text" class="whitespace-pre-line font-normal text-zinc-100/95"></div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-mono text-zinc-400">Take it easy & stay awesome</span>
+                            <span id="letter-signature" class="font-bold text-pink-300">— Gibran ✨</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. INTERACTIVE "HAL-HAL YANG AKU APRESIASI" CARDS
+        ====================================================================== -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-pink-300">02.</span> Hal-Hal yang Aku Apresiasi
+                </h2>
+                <span id="reason-counter" class="text-xs font-mono text-zinc-400 bg-white/5 px-2.5 py-1 rounded-lg">1 / 3</span>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                <!-- Decorative Quote Icon -->
+                <div class="absolute -top-3 -right-3 text-pink-300/10 pointer-events-none">
+                    <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                </div>
+
+                <!-- Card Display Area -->
+                <div id="reason-card-display" class="min-h-[130px] flex flex-col justify-center transition-all duration-300">
+                    <span id="reason-tag" class="inline-block w-fit text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-pink-400/20 text-pink-200 border border-pink-300/30 mb-3">
+                        #VibeCheck
+                    </span>
+                    <p id="reason-text" class="text-base sm:text-lg font-semibold text-white leading-snug">
+                        Obrolan sama kamu selalu punya vibe yang asik dan beda dari yang lain.
+                    </p>
+                </div>
+
+                <!-- Controls -->
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                    <button id="prev-reason-btn" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition-all active:scale-95" aria-label="Kartu Sebelumnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+
+                    <button id="next-reason-btn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-400 via-zinc-400 to-pink-500 hover:from-sky-300 hover:to-pink-400 text-zinc-950 text-sm font-semibold shadow-lg shadow-pink-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>Lihat Kartu Lainnya</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. INTERACTIVE "KUPON SANTAI BUAT KAMU" (REDEEMABLE VOUCHERS)
+        ====================================================================== -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-300">03.</span> Kupon Santai Buat Kamu
+                </h2>
+                <span class="text-xs font-mono text-zinc-400">Tap buat klaim</span>
+            </div>
+
+            <div id="vouchers-container" class="space-y-4">
+                <!-- Vouchers rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. LIGHTHEARTED CLOSING PROMPT
+        ====================================================================== -->
+        <section class="mb-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border border-pink-300/20">
+                <h2 class="text-xl font-bold text-white mb-2">
+                    Pertanyaan Santai...
+                </h2>
+                <p class="text-zinc-300 text-sm mb-6">
+                    Masih mau ngobrol santai terus kayak gini?
+                </p>
+
+                <!-- Chill Vibe Meter Bar -->
+                <div class="max-w-xs mx-auto mb-6">
+                    <div class="flex justify-between text-xs font-mono text-zinc-400 mb-1.5">
+                        <span>Comfort Level</span>
+                        <span id="vibe-meter-percent" class="text-pink-300 font-bold">100%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden p-0.5 border border-white/5">
+                        <div id="vibe-meter-fill" class="h-full bg-gradient-to-r from-sky-300 via-zinc-200 to-pink-400 rounded-full transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Playful Dodging Arena -->
+                <div id="dodging-arena" class="relative h-28 flex items-center justify-center gap-4">
+                    <button id="chill-yes-btn" class="z-10 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-500 hover:from-sky-300 hover:to-pink-400 text-zinc-950 font-bold text-sm shadow-lg shadow-pink-500/25 transition-all active:scale-95">
+                        Iya, santai aja! ✨
+                    </button>
+
+                    <button id="chill-no-btn" class="px-5 py-3 rounded-2xl bg-zinc-800/90 border border-white/10 text-zinc-400 font-medium text-sm transition-all duration-200 select-none">
+                        Nggak 😜
+                    </button>
+                </div>
+
+                <p id="chill-response-msg" class="text-xs font-mono text-sky-300 mt-3 min-h-[18px]"></p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-zinc-500 pt-4 pb-6 flex flex-col items-center gap-2">
+            <p>Dibuat santai oleh <span id="footer-sender" class="text-zinc-300 font-medium">Gibran</span> buat <span id="footer-target" class="text-pink-300 font-medium">Beby</span>.</p>
+        </footer>
+    </main>
+
+    <!-- Subtle Gear Icon Button for Customization Drawer -->
+    <button id="open-customizer-btn" class="fixed bottom-4 right-4 z-30 w-10 h-10 rounded-full glass-card flex items-center justify-center text-zinc-400 hover:text-pink-300 hover:border-pink-300/40 transition-all opacity-60 hover:opacity-100" title="Edit Konten Halaman">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+    </button>
+
+    <!-- =====================================================================
+         CUSTOMIZATION MODAL (LIVE EDIT IN BROWSER)
+    ====================================================================== -->
+    <div id="customizer-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-6 max-h-[90vh] overflow-y-auto border border-white/15">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+                <div>
+                    <h3 class="text-base font-bold text-white">Kustomisasi Konten ✨</h3>
+                    <p class="text-xs text-zinc-400">Ubah teks di sini sebelum dikirim ke dia (tersimpan di browser ini).</p>
+                </div>
+                <button id="close-customizer-btn" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="customizer-form" class="space-y-4 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-zinc-400 mb-1">Nama Panggilan Dia</label>
+                        <input type="text" id="cfg-target" class="w-full px-3 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-white focus:border-pink-300 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-zinc-400 mb-1">Nama Pengirim</label>
+                        <input type="text" id="cfg-sender" class="w-full px-3 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-white focus:border-pink-300 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-zinc-400 mb-1">Isi Surat Digital</label>
+                    <textarea id="cfg-letter" rows="4" class="w-full px-3 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-white focus:border-pink-300 focus:outline-none leading-relaxed"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-zinc-400 mb-1">Kartu Apresiasi (Format: #Tag | Kalimat, pisahkan baris baru)</label>
+                    <textarea id="cfg-reasons" rows="3" class="w-full px-3 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-white font-mono text-xs focus:border-pink-300 focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-zinc-400 mb-1">Daftar Kupon (Format: Judul | Deskripsi, pisahkan baris baru)</label>
+                    <textarea id="cfg-vouchers" rows="4" class="w-full px-3 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-white font-mono text-xs focus:border-pink-300 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-white/10 gap-3">
+                    <button type="button" id="reset-default-btn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-zinc-300">
+                        Reset Default
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-pink-500 text-zinc-950 text-xs font-bold shadow-lg shadow-pink-500/20">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC & AUDIO PLAYER
+    ====================================================================== -->
+    <script>
+        // 1. DEFAULT DATA CONFIGURATION (PERMANENT IN FILE)
+        const DEFAULT_DATA = {
+            targetName: "Beby",
+            senderName: "Gibran",
+            typewriterPhrases: [
+                "Hai Beby, makasih ya udah mau saling ngerti.",
+                "Pelan-pelan aja, yang penting komunikasi kita tetep asik.",
+                "Semoga hari-hari kamu selalu lancar dan seru."
+            ],
+            letterBody: `Hai Beby, makasih ya udah mau saling ngerti dan tetap ngobrol baik sama aku. Aku bikin halaman kecil ini cuma buat bilang kalau aku seneng banget kita masih bisa komunikasi santai kayak gini.\n\nNggak perlu buru-buru apa-apa, pelan-pelan aja—yang penting aku seneng lihat kamu baik-baik aja dan hari-hari kamu lancar terus.`,
+            reasons: [
+                { tag: "#VibeCheck", text: "Obrolan sama kamu selalu punya vibe yang asik dan beda dari yang lain." },
+                { tag: "#GoodEnergy", text: "Seneng aja tiap lihat kamu semangat ngejalanin hari-hari kamu." },
+                { tag: "#Appreciation", text: "Makasih udah jadi orang yang mau dengerin dan ngerti tanpa ribet." }
+            ],
+            vouchers: [
+                { id: "VCH-JAJAN", title: "Jajan Bebas Pilih 🧋", desc: "Kapan pun kamu lagi pengen jajan atau minum sesuatu, tinggal bilang.", code: "BEBY-JAJAN-FREE" },
+                { id: "VCH-NGOBROL", title: "Temen Ngobrol Random 🎧", desc: "Berlaku kapan aja kamu butuh temen cerita atau sekadar gabut.", code: "BEBY-CHILL-247" },
+                { id: "VCH-TECH", title: "Bantuan Tugas / Tech 💻", desc: "Lagi pusing sama tugas atau urusan HP/laptop? Tinggal lempar ke sini.", code: "BEBY-SUPPORT-VIP" },
+                { id: "VCH-MOVIE", title: "Movie Date 🎥", desc: "Lagi ada film bagus? Tinggal bilang, kita nonton bareng kapan pun kamu santai.", code: "BEBY-MOVIE-DATE" }
+            ]
+        };
+
+        // Load saved state from localStorage
+        let appData = JSON.parse(localStorage.getItem('bebyChillAppData_v3')) || structuredClone(DEFAULT_DATA);
+        let redeemedVouchers = JSON.parse(localStorage.getItem('bebyChillRedeemed_v3')) || {};
+
+        // 2. TOAST NOTIFICATION HELPER
+        let toastTimeout;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toastBox.classList.remove('opacity-0', '-translate-y-4');
+            toastBox.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.remove('opacity-100', 'translate-y-0');
+                toastBox.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        // 3. CLIPBOARD HELPER (IFRAME SAFE)
+        function copyToClipboard(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Gagal menyalin otomatis, silakan screenshot kupon ini!');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 4. MP3 MUSIC PLAYER (Reality Club - Anything You Want)
+        class AmbientMusicBox {
+            constructor() {
+                this.isPlaying = false;
+                this.audio = new Audio('https://cdn.punyagebe.my.id/ayw%20cropped.mp3');
+                this.audio.preload = 'auto';
+                this.audio.volume = 0.7;
+                this.maxPlays = 2;
+                this.playCount = 0;
+
+                this.audio.addEventListener('ended', () => {
+                    this.playCount++;
+                    if (this.playCount < this.maxPlays) {
+                        this.audio.currentTime = 0;
+                        this.audio.play().catch(() => {});
+                    } else {
+                        this.isPlaying = false;
+                        this.updateUI();
+                    }
+                });
+            }
+
+            playNote() {
+                // Disabled so background MP3 plays cleanly without overlapping synth chimes
+            }
+
+            start() {
+                if (this.isPlaying) return;
+                if (this.playCount >= this.maxPlays) {
+                    this.playCount = 0;
+                    this.audio.currentTime = 0;
+                }
+                this.isPlaying = true;
+                this.updateUI();
+                this.audio.play().catch(() => {
+                    this.isPlaying = false;
+                    this.updateUI();
+                });
+            }
+
+            stop() {
+                this.isPlaying = false;
+                this.audio.pause();
+                this.updateUI();
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+            }
+
+            updateUI() {
+                const label = document.getElementById('audio-label');
+                const bars = document.getElementById('audio-bars').children;
+                if (this.isPlaying) {
+                    label.textContent = 'Musik: On';
+                    bars[0].classList.add('animate-bounce');
+                    bars[1].classList.add('animate-pulse');
+                    bars[2].classList.add('animate-bounce');
+                } else {
+                    label.textContent = 'Musik: Off';
+                    bars[0].classList.remove('animate-bounce');
+                    bars[1].classList.remove('animate-pulse');
+                    bars[2].classList.remove('animate-bounce');
+                }
+            }
+        }
+
+        const musicBox = new AmbientMusicBox();
+
+        // 5. PARTICLE & SPARKLE CANVAS ENGINE
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnSparkleBurst(x, y, count = 30) {
+            const colors = ['#7dd3fc', '#bae6fd', '#f9a8d4', '#f472b6', '#ffffff', '#d4d4d8'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.8 + Math.random() * 5.2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.0,
+                    size: 5 + Math.random() * 7,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.015,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.08
+                });
+            }
+        }
+
+        function drawFourPointStar(ctx, x, y, size, color, alpha, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, -size);
+            ctx.quadraticCurveTo(0, 0, size, 0);
+            ctx.quadraticCurveTo(0, 0, 0, size);
+            ctx.quadraticCurveTo(0, 0, -size, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -size);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.09;
+                p.alpha -= p.decay;
+                p.rotation += p.rotSpeed;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    drawFourPointStar(ctx, p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        // 6. TYPEWRITER EFFECT
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+
+        function runTypewriter() {
+            const targetEl = document.getElementById('typewriter-text');
+            const currentPhrase = appData.typewriterPhrases[phraseIdx];
+
+            if (isDeleting) {
+                targetEl.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                targetEl.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let speed = isDeleting ? 35 : 65;
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                speed = 2200;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % appData.typewriterPhrases.length;
+                speed = 400;
+            }
+
+            setTimeout(runTypewriter, speed);
+        }
+
+        // 7. RENDER DYNAMIC CONTENT
+        function syncUIWithData() {
+            document.getElementById('gate-target-name').textContent = appData.targetName;
+            document.getElementById('gate-sender-name').textContent = appData.senderName;
+            document.getElementById('nav-sender').textContent = appData.senderName.toUpperCase();
+            document.getElementById('nav-target').textContent = appData.targetName.toUpperCase();
+            document.getElementById('hero-target-name').textContent = appData.targetName;
+            document.getElementById('letter-from').textContent = appData.senderName;
+            document.getElementById('letter-to').textContent = appData.targetName;
+            document.getElementById('letter-body-text').textContent = appData.letterBody;
+            document.getElementById('letter-signature').textContent = `— ${appData.senderName} ✨`;
+            document.getElementById('footer-sender').textContent = appData.senderName;
+            document.getElementById('footer-target').textContent = appData.targetName;
+
+            renderVouchers();
+            currentReasonIndex = 0;
+            renderReason(0);
+        }
+
+        // 8. ENVELOPE TOGGLE LOGIC
+        let isEnvelopeOpen = false;
+        const envelopeCard = document.getElementById('envelope-card');
+        const toggleLetterBtn = document.getElementById('toggle-letter-btn');
+        const closedPreview = document.getElementById('letter-closed-preview');
+        const openContent = document.getElementById('letter-open-content');
+        const envelopeHint = document.getElementById('envelope-hint');
+
+        envelopeCard.addEventListener('click', (e) => {
+            isEnvelopeOpen = !isEnvelopeOpen;
+            if (isEnvelopeOpen) {
+                envelopeCard.classList.add('envelope-open');
+                closedPreview.classList.add('hidden');
+                openContent.classList.remove('hidden');
+                toggleLetterBtn.textContent = 'Tutup Surat';
+                envelopeHint.textContent = 'Terbuka ✨';
+                musicBox.playNote();
+                spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || 300, 16);
+            } else {
+                envelopeCard.classList.remove('envelope-open');
+                closedPreview.classList.remove('hidden');
+                openContent.classList.add('hidden');
+                toggleLetterBtn.textContent = 'Buka Surat';
+                envelopeHint.textContent = 'Klik amplop untuk buka';
+            }
+        });
+
+        // 9. APPRECIATION CARDS LOGIC
+        let currentReasonIndex = 0;
+        function renderReason(index) {
+            const display = document.getElementById('reason-card-display');
+            const tagEl = document.getElementById('reason-tag');
+            const textEl = document.getElementById('reason-text');
+            const counterEl = document.getElementById('reason-counter');
+
+            display.style.opacity = '0';
+            display.style.transform = 'translateY(6px)';
+
+            setTimeout(() => {
+                const item = appData.reasons[index];
+                tagEl.textContent = item.tag;
+                textEl.textContent = item.text;
+                counterEl.textContent = `${index + 1} / ${appData.reasons.length}`;
+
+                display.style.opacity = '1';
+                display.style.transform = 'translateY(0)';
+            }, 160);
+        }
+
+        document.getElementById('next-reason-btn').addEventListener('click', (e) => {
+            currentReasonIndex = (currentReasonIndex + 1) % appData.reasons.length;
+            renderReason(currentReasonIndex);
+            musicBox.playNote();
+            spawnSparkleBurst(e.clientX, e.clientY, 10);
+        });
+
+        document.getElementById('prev-reason-btn').addEventListener('click', () => {
+            currentReasonIndex = (currentReasonIndex - 1 + appData.reasons.length) % appData.reasons.length;
+            renderReason(currentReasonIndex);
+        });
+
+        // 10. REDEEMABLE VOUCHERS LOGIC
+        function renderVouchers() {
+            const container = document.getElementById('vouchers-container');
+            container.innerHTML = '';
+
+            appData.vouchers.forEach((v) => {
+                const isClaimed = !!redeemedVouchers[v.id];
+                const card = document.createElement('div');
+                card.className = `glass-card rounded-2xl p-5 relative overflow-hidden transition-all border ${isClaimed ? 'border-pink-300/30 bg-zinc-900/80' : 'border-white/10 hover:border-sky-300/30'}`;
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5 pr-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-300/15 text-sky-200 border border-sky-300/20">CHILL PASS</span>
+                                <span class="text-[11px] font-mono text-zinc-400">${v.code}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">${v.title}</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${v.desc}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${isClaimed ? `
+                                <button onclick="copyVoucherCode('${v.code}', '${v.title}')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-pink-400/20 hover:bg-pink-400/30 border border-pink-300/40 text-pink-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                                    <span>Salin Kode</span>
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                    </svg>
+                                </button>
+                            ` : `
+                                <button onclick="claimVoucher('${v.id}', '${v.code}', '${v.title}', event)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-pink-500 hover:from-sky-300 hover:to-pink-400 text-zinc-950 text-xs font-bold shadow-lg shadow-pink-500/20 transition-all active:scale-95">
+                                    Klaim Kupon
+                                </button>
+                            `}
+                        </div>
+                    </div>
+
+                    ${isClaimed ? `
+                        <div class="stamp-active pointer-events-none absolute top-3 right-3 border-2 border-pink-300/70 text-pink-300/80 font-mono text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-widest">
+                            DIKLAIM ✓
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.claimVoucher = function(id, code, title, event) {
+            redeemedVouchers[id] = true;
+            localStorage.setItem('bebyChillRedeemed_v3', JSON.stringify(redeemedVouchers));
+            renderVouchers();
+            musicBox.playNote();
+            if (event) {
+                spawnSparkleBurst(event.clientX, event.clientY, 20);
+            }
+            copyToClipboard(`${title} — Kode: ${code}`, `Kupon diklaim! Kode "${code}" disalin, tinggal kirim ke ${appData.senderName} ya!`);
+        };
+
+        window.copyVoucherCode = function(code, title) {
+            copyToClipboard(`${title} — Kode: ${code}`, `Kode "${code}" disalin! Tinggal paste ke chat ${appData.senderName} ✨`);
+        };
+
+        // 11. LIGHTHEARTED CLOSING PROMPT LOGIC
+        const noBtn = document.getElementById('chill-no-btn');
+        const yesBtn = document.getElementById('chill-yes-btn');
+        const responseMsg = document.getElementById('chill-response-msg');
+        const meterPercent = document.getElementById('vibe-meter-percent');
+        const meterFill = document.getElementById('vibe-meter-fill');
+
+        let dodgeCount = 0;
+        let vibeLevel = 100;
+        const playfulTeases = [
+            "Eits, tombol 'Nggak' lagi libur 😜",
+            "Nggak bisa diklik wlee~",
+            "Udah klik 'Iya, santai aja!' aja!",
+            "Tombol ini auto-menghindar ✨",
+            "Coba lagi, tetep nggak kena 😆"
+        ];
+
+        function dodgeNoButton(e) {
+            if (e && e.type === 'touchstart') e.preventDefault();
+            dodgeCount++;
+            const maxOffsetX = 95;
+            const maxOffsetY = 38;
+            const randX = (Math.random() * 2 - 1) * maxOffsetX;
+            const randY = (Math.random() * 2 - 1) * maxOffsetY;
+
+            noBtn.style.transform = `translate(${randX}px, ${randY}px) scale(${Math.max(0.75, 1 - dodgeCount * 0.04)})`;
+            responseMsg.textContent = playfulTeases[dodgeCount % playfulTeases.length];
+        }
+
+        noBtn.addEventListener('mouseover', dodgeNoButton);
+        noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        yesBtn.addEventListener('click', (e) => {
+            vibeLevel += 100;
+            meterPercent.textContent = `${vibeLevel}% ✨`;
+            meterFill.style.width = '100%';
+            responseMsg.textContent = `Asik! Pelan-pelan aja ya, yang penting tetep seru ngobrolnya 🙌✨`;
+            noBtn.style.display = 'none';
+            musicBox.playNote();
+            spawnSparkleBurst(e.clientX, e.clientY, 40);
+        });
+
+        // 12. GATE UNLOCK SEQUENCE
+        function unlockWelcomeGate(e) {
+            const gate = document.getElementById('welcome-gate');
+            const mainApp = document.getElementById('main-app');
+
+            const burstX = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+            const burstY = (e && e.clientY) ? e.clientY : window.innerHeight / 2;
+
+            spawnSparkleBurst(burstX, burstY, 45);
+            musicBox.start();
+
+            gate.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+            setTimeout(() => {
+                gate.style.display = 'none';
+                mainApp.classList.remove('opacity-0');
+            }, 650);
+        }
+
+        document.getElementById('unlock-btn').addEventListener('click', unlockWelcomeGate);
+        document.getElementById('unlock-pill-btn').addEventListener('click', unlockWelcomeGate);
+        document.getElementById('audio-toggle-btn').addEventListener('click', () => musicBox.toggle());
+
+        // 13. CUSTOMIZATION MODAL LOGIC
+        const modal = document.getElementById('customizer-modal');
+        document.getElementById('open-customizer-btn').addEventListener('click', () => {
+            document.getElementById('cfg-target').value = appData.targetName;
+            document.getElementById('cfg-sender').value = appData.senderName;
+            document.getElementById('cfg-letter').value = appData.letterBody;
+            document.getElementById('cfg-reasons').value = appData.reasons
+                .map(r => `${r.tag} | ${r.text}`)
+                .join('\n');
+            document.getElementById('cfg-vouchers').value = appData.vouchers
+                .map(v => `${v.title} | ${v.desc}`)
+                .join('\n');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        document.getElementById('close-customizer-btn').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        document.getElementById('customizer-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appData.targetName = document.getElementById('cfg-target').value.trim() || "Beby";
+            appData.senderName = document.getElementById('cfg-sender').value.trim() || "Gibran";
+            appData.letterBody = document.getElementById('cfg-letter').value.trim() || DEFAULT_DATA.letterBody;
+
+            const rawReasons = document.getElementById('cfg-reasons').value.trim().split('\n').filter(Boolean);
+            if (rawReasons.length > 0) {
+                appData.reasons = rawReasons.map((line, idx) => {
+                    const parts = line.split('|');
+                    const tag = (parts[0] || `#Note${idx + 1}`).trim();
+                    const text = (parts[1] || 'Seneng bisa ngobrol santai bareng kamu.').trim();
+                    return { tag, text };
+                });
+            }
+
+            const rawVouchers = document.getElementById('cfg-vouchers').value.trim().split('\n').filter(Boolean);
+            if (rawVouchers.length > 0) {
+                appData.vouchers = rawVouchers.map((line, idx) => {
+                    const parts = line.split('|');
+                    const title = (parts[0] || `Kupon Santai #${idx + 1}`).trim();
+                    const desc = (parts[1] || 'Berlaku kapan aja buat kamu!').trim();
+                    return {
+                        id: `VCH-CUSTOM-${idx}`,
+                        title: title,
+                        desc: desc,
+                        code: `${appData.targetName.toUpperCase().replace(/\s+/g, '')}-PASS-0${idx + 1}`
+                    };
+                });
+            }
+
+            localStorage.setItem('bebyChillAppData_v3', JSON.stringify(appData));
+            syncUIWithData();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast('Perubahan berhasil disimpan! ✨');
+        });
+
+        document.getElementById('reset-default-btn').addEventListener('click', () => {
+            appData = structuredClone(DEFAULT_DATA);
+            redeemedVouchers = {};
+            localStorage.removeItem('bebyChillAppData_v3');
+            localStorage.removeItem('bebyChillRedeemed_v3');
+            syncUIWithData();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast('Konten dikembalikan ke pengaturan awal.');
+        });
+
+        // 14. INITIALIZE ON WINDOW LOAD
+        window.onload = function() {
+            syncUIWithData();
+            runTypewriter();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
