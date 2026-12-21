@@ -32,12 +32,12 @@ export default function Footer() {
             GitHub
           </a>
           <a
-            href="https://wiw.my.id"
+            href="https://gebeweb.my.id"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#64748b", textDecoration: "none" }}
           >
-            WIW Digital
+            GebeWeb
           </a>
         </div>
       </div>
