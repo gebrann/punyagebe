@@ -17,7 +17,7 @@ Lantas, apa sebenarnya cerita dan makna di balik angka <i>"2112"</i>?
 
 ### 1. Arti Angka <i>"2112"</i> (21 Desember)
 
-Judul <i>"2112"</i> merujuk pada format tanggal 21 Desember (21/12). Dalam narasi lagunya, tanggal ini menjadi sebuah <i>pivotal moment</i>—penanda emosional yang terasa berat dikenang ketika waktu terus berjalan dan arah hidup keduanya berubah total. Hubungan yang awalnya terasa seperti takdir semesta perlahan harus menghadapi kenyataan bahwa bertahan terlalu keras justru saling membatasi jalan masing-masing.
+Judul <i>"2112"</i> merujuk pada format tanggal 21 Desember (21/12). Dalam narasi lagunya, tanggal ini menjadi sebuah <i>pivotal moment</i>, yaitu penanda emosional yang terasa berat dikenang ketika waktu terus berjalan dan arah hidup keduanya berubah total. Hubungan yang awalnya terasa seperti takdir semesta perlahan harus menghadapi kenyataan bahwa bertahan terlalu keras justru saling membatasi jalan masing-masing.
 
 ### 2. Kutipan Lirik Utama & Tema "Cinta Beda Dunia"
 Lagu ini menggambarkan dua sejoli yang terpisah bukan sekadar oleh jarak, melainkan oleh realita dan takdir yang tak mungkin disatukan. Perasaan rindu sekaligus dilema untuk merelakan kenangan pada tanggal 21 Desember tersebut terpancar jelas pada penggalan lirik resminya berikut:
