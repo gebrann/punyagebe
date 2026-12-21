@@ -191,58 +191,80 @@ export default async function BlogPostPage({ params }: Props) {
   );
 }
 
-// Simple Markdown → HTML converter (fixed image regex)
+// Markdown → HTML dengan escaping dan URL allowlist
 function markdownToHtml(md: string): string {
-  let html = md
-    // Headers
+  const safeUrl = (value: string): string | null => {
+    const url = value.trim().replace(/&amp;/g, "&");
+    if (!url || /[\\\\\\u0000-\\u001f]/.test(url)) return null;
+
+    if (/^https?:\\/\\//i.test(url) || /^mailto:/i.test(url)) {
+      try {
+        const parsed = new URL(url);
+        if (["http:", "https:", "mailto:"].includes(parsed.protocol)) return url;
+      } catch {
+        return null;
+      }
+    }
+
+    if (url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/\\\\\\")) return url;
+    if (url.startsWith("#")) return url;
+    return null;
+  };
+
+  const escapeHtml = (value: string) =>
+    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  let source = md
+    .replace(/<img\\b([^>]*)\\/?\\s*>/gi, (_match, attrs: string) => {
+      const src = attrs.match(/\\bsrc\\s*=\\s*(["'])(.*?)\\1/i)?.[2];
+      if (!src) return "";
+      const url = safeUrl(src);
+      if (!url) return "";
+      const alt = attrs.match(/\\balt\\s*=\\s*(["'])(.*?)\\1/i)?.[2] ?? "";
+      const safeAlt = alt.replace(/[\\]\\[]/g, "\\\\$&");
+      const safeMarkdownUrl = url.replace(/[()]/g, (char) => encodeURIComponent(char));
+      return " ![" + safeAlt + "](" + safeMarkdownUrl + ") ";
+    })
+    .replace(/<\\/?(?:i|em)>/gi, "*")
+    .replace(/<\\/?(?:b|strong)>/gi, "**")
+    .replace(/<br\\s*\\/?\\s*>/gi, "\\n")
+    .replace(/<blockquote\\b[^>]*>/gi, "")
+    .replace(/<\\/blockquote>/gi, "")
+    .replace(/<!--[\\s\\S]*?-->/g, "")
+    .replace(/<\\/?[a-z][^>]*>/gi, "");
+
+  source = escapeHtml(source);
+
+  let html = source
     .replace(/^### (.+)$/gm, "<h3>$1</h3>")
     .replace(/^## (.+)$/gm, "<h2>$1</h2>")
     .replace(/^# (.+)$/gm, "<h1>$1</h1>")
-    // Bold & italic
-    .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    // Inline code
-    .replace(/`(.+?)`/g, "<code>$1</code>")
-    // Images (Di-parse SEBELUM Link)
-    .replace(
-      /!\[(.+?)\]\((.+?)\)/g,
-      '<img src="$2" alt="$1" style="width: 100%; height: auto; border-radius: 8px; margin: 1.5rem 0; border: 1px solid #1e293b;" />'
-    )
-    // Links
-    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" style="color: #818cf8; text-decoration: underline;">$1</a>')
-    // Blockquotes
-    .replace(
-      /^> (.+)$/gm,
-      '<blockquote style="border-left: 4px solid #818cf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0;">$1</blockquote>'
-    )
-    // Unordered lists
-    .replace(/^\- (.+)$/gm, "<li>$1</li>")
-    // Ordered lists
-    .replace(/^\d+\. (.+)$/gm, "<li>$1</li>")
-    // HR
+    .replace(/\\*\\*\\*(.+?)\\*\\*\\*/g, "<strong><em>$1</em></strong>")
+    .replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>")
+    .replace(/\\*(.+?)\\*/g, "<em>$1</em>")
+    .replace(/\`(.+?)\`/g, "<code>$1</code>")
+    .replace(/!\\[(.*?)\\]\\((.*?)\\)/g, (_match, alt: string, rawUrl: string) => {
+      const url = safeUrl(rawUrl);
+      return url ? '<img src="' + escapeHtml(url) + '" alt="' + alt + '" style="width: 100%; height: auto; border-radius: 8px; margin: 1.5rem 0; border: 1px solid #1e293b;" />' : "";
+    })
+    .replace(/\\[(.+?)\\]\\((.+?)\\)/g, (_match, label: string, rawUrl: string) => {
+      const url = safeUrl(rawUrl);
+      return url ? '<a href="' + escapeHtml(url) + '" rel="nofollow noopener noreferrer" style="color: #818cf8; text-decoration: underline;">' + label + '</a>' : label;
+    })
+    .replace(/^&gt; (.+)$/gm, '<blockquote style="border-left: 4px solid #818cf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0;">$1</blockquote>')
+    .replace(/^\\- (.+)$/gm, "<li>$1</li>")
+    .replace(/^\\d+\\. (.+)$/gm, "<li>$1</li>")
     .replace(/^---$/gm, "<hr style='border-color: #1e293b; margin: 2rem 0;' />")
-    // Paragraphs
-    .split("\n\n")
+    .split("\\n\\n")
     .map((block) => {
       const trimmed = block.trim();
       if (!trimmed) return "";
-      if (
-        trimmed.startsWith("<") &&
-        !trimmed.startsWith("<em>") &&
-        !trimmed.startsWith("<strong>")
-      ) {
-        return trimmed;
-      }
-      if (trimmed.includes("<li>")) {
-        return `<ul style="padding-left: 1.5rem; margin: 1rem 0;">${trimmed}</ul>`;
-      }
-      return `<p style="line-height: 1.7; color: #cbd5e1; margin-bottom: 1.25rem;">${trimmed.replace(
-        /\n/g,
-        "<br />"
-      )}</p>`;
+      if (trimmed.startsWith("<")) return trimmed;
+      if (trimmed.includes("<li>")) return '<ul style="padding-left: 1.5rem; margin: 1rem 0;">' + trimmed + "</ul>";
+      return '<p style="line-height: 1.7; color: #cbd5e1; margin-bottom: 1.25rem;">' + trimmed.replace(/\\n/g, "<br />") + "</p>";
     })
-    .join("\n");
+    .join("\\n");
 
   return html;
 }
