@@ -1,5 +1,5 @@
 ---
-title: 'Bedah Makna Lagu "2112" – Reality Club: Janji, Perpisahan, dan Tragedi Cinta Dua Dunia'
+title: 'Bedah Makna Lagu "2112" - Reality Club: Janji, Perpisahan, dan Tragedi Cinta Dua Dunia'
 date: 2026-12-21
 excerpt: Mengulas secara mendalam makna di balik lagu "2112" karya Reality Club, mulai dari simbolis tanggal 21 Desember sebagai momen perpisahan yang terkikis waktu, narasi hubungan bernuansa tragic-romance, hingga aransemen orkestra megah berdurasi hampir 6 menit yang membangun tensi emosionalnya.
 category: audio
@@ -27,7 +27,7 @@ Lagu ini menggambarkan dua sejoli yang terpisah bukan sekadar oleh jarak, melain
 > Life was warm then life was cold
 > It gets harder, yes, you'll see
 > But were we ever meant to be?"
-> — Reality Club, "2112"
+> - Reality Club, "2112"
 </i>
 
 Kutipan di atas menyuarakan kerinduan mendalam terhadap masa muda yang hangat, sekaligus pertanyaan getir apakah mereka memang pernah ditakdirkan untuk bersama sejak awal.
