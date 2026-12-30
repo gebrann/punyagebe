@@ -1,7 +1,7 @@
 ---
-title: 'Bikin TitipKabar: Anti Drama Barang Hilang Pakai Stiker QR Tanpa Umbar Nomor WA'
+title: 'Bikin TitipKabar: Stiker QR Tanpa Umbar WA'
 date: 2026-12-30
-excerpt: Cerita di balik pembuatan TitipKabar (titipkabar.my.id), web kecil untuk bikin stiker QR barang kesayangan supaya penemu bisa kirim laporan tanpa perlu tahu nomor WhatsApp pribadi, lengkap dengan alur PIN Rahasia dan alasan memilih tumpukan teknologi yang ringan.
+excerpt: Catatan singkat pembuatan alat stiker QR untuk barang bawaan agar penemu bisa melapor tanpa melihat nomor WhatsApp pemiliknya.
 category: teknologi
 tags:
   - titipkabar
@@ -11,32 +11,34 @@ tags:
   - project
 ---
 
-Barang harian kayak <i>charger</i> laptop, <i>tumbler</i>, sampai helm paling gampang ketinggalan di kelas atau tempat nongkrong. Biasanya orang nempel stiker nama plus nomor WhatsApp biar gampang dihubungi kalau hilang, tapi cara itu langsung bikin nomor pribadi bebas dibaca siapa saja yang lewat. Dari keresahan sederhana itulah TitipKabar lahir.
+Botol minum, *charger*, atau helm sering tertinggal di kelas maupun kafe. Menulis nomor WhatsApp langsung di stiker memang praktis, tetapi nomor pribadi jadi terbaca siapa saja. Dari situs <a href="https://titipkabar.my.id" target="_blank">TitipKabar.my.id</a> dibuat.
 
-Lantas, bagaimana cara kerja dan alasan di balik rancangan <i>"anti drama barang hilang"</i> ini?
+### 1. Cetak Tag Tanpa Akun
 
-### 1. Alur Tanpa Daftar Akun dan Privasi Nomor WA
+Pengguna langsung mengisi nama barang, catatan singkat, dan PIN minimal 4 digit tanpa mendaftar akun terlebih dulu. Setelah kode tag muncul, lembar stiker siap dipotong dan ditempel.
 
-Saat membuka halaman utama, pengunjung tidak langsung disuruh bikin akun atau verifikasi email. Cukup isi <i>Nama Barang</i>, tambahkan <i>Pesan Buat Penemu</i> (opsional), lalu tentukan <i>PIN Rahasia</i> minimal 4 digit sebelum menekan <i>Generate QR Tag Sekarang</i>. Begitu kode tag jadi, stiker bisa langsung dicetak lewat tombol <i>Cetak Stiker Siap Potong</i>.
+### 2. Laporan Terkunci PIN
 
-### 2. Peran <i>PIN Rahasia</i> dan Dashboard Pantau
-Supaya laporan dari penemu tetap aman dan tidak sembarangan dibuka orang lain, akses ke laporan masuk dikunci memakai <i>PIN Rahasia</i> yang dibuat di awal. Gambaran alur intinya sesederhana ini:
+Akses pesan dari penemu dipisahkan lewat kode tag serta PIN pemilik:
 
-<i>
-> "Bikin stiker QR buat barang kesayanganmu.
-> Kalau ketinggalan, penemu tinggal scan
-> tanpa perlu tau nomor WA pribadimu."
-> - TitipKabar, titipkabar.my.id
-</i>
+> *Scan kode QR di barang yang tertinggal,*
+> *kirim kabar ke pemilik,*
+> *dan nomor WhatsApp tetap aman.*
 
-Lewat menu <i>Buka Dashboard Pantau</i> atau tautan <i>Cek Laporan Masuk</i>, pemilik barang cukup memasukkan kode tag dan PIN untuk melihat kabar terbaru tanpa perlu memajang kontak pribadi di permukaan stiker.
+Pemilik cukup membuka halaman pantau lalu memasukkan kode beserta PIN tadi saat ingin membaca laporan terbaru.
 
-### 3. Sengaja Dibuat Ringan dan Cepat Dipakai
+### 3. Ringan di Ponsel
 
-Karena tujuannya cuma satu—mempercepat barang balik ke pemiliknya dalam hitungan detik—halamannya sengaja dibuat ringkas dan langsung fokus ke formulir utama. Tanpa proses <i>onboarding</i> panjang atau tampilan berat, siapa pun yang baru kehilangan atau menemukan barang di jalan bisa langsung memakai fiturnya dari browser HP.
+Tampilannya sengaja dibuat ringkas agar cepat terbuka lewat jaringan seluler ketika seseorang menemukan barang di luar rumah.
 
-### Kesimpulan
+### Penutup
 
-<i>TitipKabar</i> dibuat sebagai eksperimen kecil untuk menyelesaikan masalah sepele yang sering bikin repot: menjaga barang tetap mudah kembali tanpa harus mengorbankan privasi nomor WhatsApp. Kadang proyek web yang paling gampang diingat memang bukan yang paling rumit, melainkan yang langsung kepakai di tas dan meja belajar sehari-hari.
+Proyek kecil ini dibuat untuk kebutuhan harian yang nyata: memudahkan barang kembali tanpa membuka kontak pribadi. Langsung coba lewat <a href="https://titipkabar.my.id" target="_blank">TitipKabar.my.id</a>.
 
-<i>(Note: Kalo mau langsung nyoba bikin stiker QR atau ngecek laporan tag yang udah dicetak, kau bisa langsung buka titipkabar.my.id dari browser HP atau laptop).</i>
+### Update: Uji Coba Kontributor HCB
+
+Alur pembuatan tag pada proyek ini juga sempat dicoba langsung oleh kontributor HCB:
+
+<img src="[https://hackclub.com](https://cdn.hackclub.com/01a2c78b-d3c4-763d-962c-c03044cd2e58/image.png)" alt="Log uji tag HCB Test di database TitipKabar">
+
+*Cuplikan baris `856DEC` (`HCB Test`) dari basis data dengan kolom hash PIN sudah dipotong.*
