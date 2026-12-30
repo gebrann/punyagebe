@@ -39,6 +39,6 @@ Proyek kecil ini dibuat untuk kebutuhan harian yang nyata: memudahkan barang kem
 
 Alur pembuatan tag pada proyek ini juga sempat dicoba langsung oleh kontributor HCB:
 
-<img src="[https://hackclub.com](https://cdn.hackclub.com/01a2c78b-d3c4-763d-962c-c03044cd2e58/image.png)" alt="Log uji tag HCB Test di database TitipKabar">
+<img src="https://cdn.hackclub.com/01a2c78b-d3c4-763d-962c-c03044cd2e58/image.png" alt="Log uji tag HCB Test di database TitipKabar">
 
 *Cuplikan baris `856DEC` (`HCB Test`) dari basis data dengan kolom hash PIN sudah dipotong.*
